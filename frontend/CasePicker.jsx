@@ -4,11 +4,11 @@ export function CasePicker() {
   return (
     <>
       <section
-        className="sample-bar [border:1px_solid_#dce8e6] bg-[#eaf3f2] [padding:16px_20px] rounded-[var(--radius)] flex items-center justify-between gap-5 mb-6.5"
+        className="sample-bar [border:1px_solid_#cfdcf1] bg-[#edf3fd] [padding:16px_20px] rounded-[var(--radius)] flex items-center justify-between gap-5 mb-6.5"
         aria-label="Demonstration cases"
       >
         <div className="sample-label flex gap-[13px] items-center">
-          <span className="sample-icon text-[#3a8075] bg-[#dbece7] w-10 h-10 rounded-[11px] grid place-items-center">
+          <span className="sample-icon text-[#204b91] bg-[#dbe7fb] w-10 h-10 rounded-[11px] grid place-items-center">
             <svg className="icon">
               <use href="#i-book" />
             </svg>
@@ -27,10 +27,10 @@ export function CasePicker() {
           </label>
           <select id="sample">
             <option value="">Choose a demo case</option>
-            <option value="CLM-SYN-001">001 · Covered collision</option>
-            <option value="CLM-SYN-002">002 · Missing document</option>
-            <option value="CLM-SYN-003">003 · Conflicting evidence</option>
-            <option value="CLM-SYN-004">004 · Mechanical exclusion</option>
+            <option value="CLM-SYN-001">001 Â· Covered collision</option>
+            <option value="CLM-SYN-002">002 Â· Missing document</option>
+            <option value="CLM-SYN-003">003 Â· Conflicting evidence</option>
+            <option value="CLM-SYN-004">004 Â· Mechanical exclusion</option>
           </select>
           <button
             id="load"

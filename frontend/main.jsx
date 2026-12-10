@@ -18,7 +18,7 @@ function Workspace() {
             href="#main"
           >
             veri<span>claim</span>
-            <span className="wordmark-dot text-[var(--teal)]">.</span>
+            <span className="wordmark-dot text-[var(--brand)]">.</span>
           </a>
           <div className="breadcrumb flex items-center gap-[13px] text-[14px] text-[var(--muted)] [border-left:1px_solid_var(--line)] pl-[32px]">
             <span>Workspace</span>
@@ -36,12 +36,12 @@ function Workspace() {
         </header>
         <main id="main">
           <section
-            className="page-intro flex items-center justify-between gap-6 [margin:0_0_30px]"
+            className="page-intro border-l-4 border-l-[#cc4954] pl-5 sm:pl-7 flex items-center justify-between gap-6 [margin:0_0_30px]"
             aria-labelledby="page-title"
           >
             <div>
               <p className="eyebrow">MOTOR CLAIMS / ASSESSMENT</p>
-              <h1 id="page-title">
+              <h1 className="font-serif text-[#172f62]" id="page-title">
                 Clarity for every claim<span>.</span>
               </h1>
               <p className="intro-copy text-[var(--muted)] mt-3 text-[16px]">

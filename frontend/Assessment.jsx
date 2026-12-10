@@ -33,35 +33,35 @@ export function Assessment() {
                 width="270"
                 height="144"
                 rx="20"
-                fill="#edf6f5"
+                fill="#edf3fd"
               />
               <path
                 d="M49 56V43h16m206 13V43h-16M49 135v13h16m206-13v13h-16"
-                stroke="#80bab1"
+                stroke="#91acd8"
                 strokeWidth="2"
                 strokeLinecap="round"
               />
               <path
                 d="m80 104 13-34a12 12 0 0 1 11-7h106a12 12 0 0 1 11 7l13 34"
                 fill="white"
-                stroke="#3d6f77"
+                stroke="#345784"
                 strokeWidth="2.5"
               />
-              <path d="m103 75-8 25h126l-9-25z" fill="#d0e7e5" />
+              <path d="m103 75-8 25h126l-9-25z" fill="#d7e4fa" />
               <path
                 d="M76 104h161a10 10 0 0 1 10 10v21H66v-21a10 10 0 0 1 10-10Z"
                 fill="white"
-                stroke="#3d6f77"
+                stroke="#345784"
                 strokeWidth="2.5"
               />
-              <path d="M76 135v12h20v-12m123 0v12h20v-12" fill="#3d6f77" />
+              <path d="M76 135v12h20v-12m123 0v12h20v-12" fill="#345784" />
               <rect
                 x="77"
                 y="113"
                 width="28"
                 height="10"
                 rx="4"
-                fill="#b9d9d6"
+                fill="#bdceea"
               />
               <rect
                 x="207"
@@ -69,11 +69,11 @@ export function Assessment() {
                 width="28"
                 height="10"
                 rx="4"
-                fill="#b9d9d6"
+                fill="#bdceea"
               />
               <path
                 d="M130 121h53M72 95H61m179 0h12"
-                stroke="#3d6f77"
+                stroke="#345784"
                 strokeWidth="3"
                 strokeLinecap="round"
               />
@@ -81,7 +81,7 @@ export function Assessment() {
                 cx="251"
                 cy="63"
                 r="22"
-                fill="#087e78"
+                fill="#1648a6"
                 stroke="#fff"
                 strokeWidth="5"
               />
@@ -127,11 +127,11 @@ export function Assessment() {
           hidden
         >
           <div
-            className="spinner w-[45px] h-[45px] [border:3px_solid_#e4efed] [border-top-color:var(--teal)] rounded-full [margin:0_auto_28px] [animation:spin_1s_linear_infinite]"
+            className="spinner w-[45px] h-[45px] [border:3px_solid_#e4efed] [border-top-color:var(--brand)] rounded-full [margin:0_auto_28px] [animation:spin_1s_linear_infinite]"
             aria-hidden="true"
           ></div>
           <h3>Connecting the evidence.</h3>
-          <p id="processing-description">Preparing your dossier…</p>
+          <p id="processing-description">Preparing your dossierâ€¦</p>
           <span
             id="elapsed"
             className="elapsed inline-block mt-[23px] text-[12px] text-[#6f8b89] bg-[#edf6f3] rounded-[20px] [padding:4px_12px] [font-variant-numeric:tabular-nums]"

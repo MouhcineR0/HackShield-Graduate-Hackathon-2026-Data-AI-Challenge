@@ -6,7 +6,7 @@ export function ClaimForm() {
       <form id="claim">
         <section className="panel" aria-labelledby="details-title">
           <div className="panel-heading flex items-center gap-3 mb-6">
-            <div className="heading-icon grid place-items-center w-10 h-10 bg-[#f0f5f7] rounded-[10px] text-[#4a6776] [flex:none]">
+            <div className="heading-icon grid place-items-center w-10 h-10 bg-[#edf2fb] rounded-[10px] text-[#315287] [flex:none]">
               <svg className="icon">
                 <use href="#i-file" />
               </svg>
@@ -45,7 +45,7 @@ export function ClaimForm() {
             <label>
               Claimed amount
               <div className="input-affix flex items-center [border:1px_solid_#d7e1e6] rounded-[7px] mt-[7px] [padding:0_12px] gap-[9px] text-[14px] font-normal text-[var(--muted)]">
-                <span>€</span>
+                <span>â‚¬</span>
                 <input
                   id="amount"
                   type="number"
@@ -64,7 +64,7 @@ export function ClaimForm() {
             <textarea
               id="description"
               rows="3"
-              placeholder="Describe the incident, where the vehicle was hit, and any relevant details…"
+              placeholder="Describe the incident, where the vehicle was hit, and any relevant detailsâ€¦"
               required
               maxLength="6000"
             ></textarea>
@@ -72,7 +72,7 @@ export function ClaimForm() {
         </section>
         <section className="panel" aria-labelledby="documents-title">
           <div className="panel-heading flex items-center gap-3 mb-6">
-            <div className="heading-icon grid place-items-center w-10 h-10 bg-[#f0f5f7] rounded-[10px] text-[#4a6776] [flex:none]">
+            <div className="heading-icon grid place-items-center w-10 h-10 bg-[#edf2fb] rounded-[10px] text-[#315287] [flex:none]">
               <svg className="icon">
                 <use href="#i-photo" />
               </svg>
@@ -120,7 +120,7 @@ export function ClaimForm() {
                   <strong id="photo-name">
                     Drop a photo, or <span>browse</span>
                   </strong>
-                  <small id="photo-hint">JPG, PNG or WebP · up to 5 MB</small>
+                  <small id="photo-hint">JPG, PNG or WebP Â· up to 5 MB</small>
                 </span>
               </label>
             </div>
@@ -156,7 +156,7 @@ export function ClaimForm() {
                   <strong id="repair-name">
                     Drop a document, or <span>browse</span>
                   </strong>
-                  <small id="repair-hint">PDF or TXT · up to 5 MB</small>
+                  <small id="repair-hint">PDF or TXT Â· up to 5 MB</small>
                 </span>
               </label>
             </div>
@@ -171,7 +171,7 @@ export function ClaimForm() {
         </section>
         <details id="policy-details" className="panel policy-panel p-0" open>
           <summary>
-            <span className="heading-icon grid place-items-center w-10 h-10 bg-[#f0f5f7] rounded-[10px] text-[#4a6776] [flex:none]">
+            <span className="heading-icon grid place-items-center w-10 h-10 bg-[#edf2fb] rounded-[10px] text-[#315287] [flex:none]">
               <svg className="icon">
                 <use href="#i-shield" />
               </svg>
@@ -204,7 +204,7 @@ export function ClaimForm() {
               <label>
                 Deductible
                 <div className="input-affix flex items-center [border:1px_solid_#d7e1e6] rounded-[7px] mt-[7px] [padding:0_12px] gap-[9px] text-[14px] font-normal text-[var(--muted)]">
-                  <span>€</span>
+                  <span>â‚¬</span>
                   <input
                     id="deductible"
                     type="number"
@@ -241,7 +241,7 @@ export function ClaimForm() {
               <label htmlFor="contract">Policy wording</label>
               <div className="wording-actions flex gap-2 items-center min-w-0">
                 <label
-                  className="file-button relative flex items-center gap-1.5 text-[var(--teal)] m-0 text-[12px] cursor-pointer max-w-[230px]"
+                  className="file-button relative flex items-center gap-1.5 text-[var(--brand)] m-0 text-[12px] cursor-pointer max-w-[230px]"
                   htmlFor="contract_file"
                 >
                   <svg className="icon">
@@ -291,7 +291,7 @@ export function ClaimForm() {
           </p>
           <button
             id="submit"
-            className="button button-primary text-white bg-[var(--teal)] [box-shadow:0_3px_5px_#087e7812]"
+            className="button button-primary text-white bg-[var(--brand)] [box-shadow:0_3px_5px_#1648a612]"
             type="submit"
           >
             <svg className="icon">

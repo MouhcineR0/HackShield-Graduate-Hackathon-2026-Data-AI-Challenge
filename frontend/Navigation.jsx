@@ -62,11 +62,11 @@ export function Navigation() {
         Skip to claim form
       </a>
       <aside
-        className="rail w-19.5 fixed [inset:0_auto_0_0] z-[5] flex flex-col items-center bg-[#102e3c] text-[#a5b9c3] [padding:24px_0]"
+        className="rail w-19.5 fixed [inset:0_auto_0_0] z-[5] flex flex-col items-center bg-[#122952] text-[#a5b9c3] [padding:24px_0]"
         aria-label="Workspace shortcuts"
       >
         <a
-          className="brand-mark text-[#79e0c4] w-10.5 h-10.5 grid place-items-center no-underline"
+          className="brand-mark text-[#ffffff] w-10.5 h-10.5 grid place-items-center no-underline"
           href="#main"
           aria-label="VeriClaim home"
         >
