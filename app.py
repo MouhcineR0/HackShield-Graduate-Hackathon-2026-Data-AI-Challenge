@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+from time import perf_counter
 import gradio as gr
 from starlette.routing import Mount
 from starlette.staticfiles import StaticFiles
@@ -29,6 +30,7 @@ def inspect_photo(data):
 
 
 def run(request):
+    started=perf_counter()
     try:
         if not isinstance(request,dict) or len(json.dumps(request,allow_nan=False))>15_000_000:
             raise ValueError('Request limit exceeded.')
@@ -61,7 +63,9 @@ def run(request):
                 try: record=inspect_photo(prepare_photo(data))
                 except Exception: record=dict(error='photo_analysis_unavailable')
                 findings[hashlib.sha256(data).hexdigest()]=record
-        return node(dict(action='process',bundle=bundle,findings=findings))
+        result=node(dict(action='process',bundle=bundle,findings=findings))
+        result['metrics']['latency_ms']=round((perf_counter()-started)*1000,2)
+        return result
     except Exception:
         return {'error':'Request rejected. Check the fields and files; retry or request human review.'}
 

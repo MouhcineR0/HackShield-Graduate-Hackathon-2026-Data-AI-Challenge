@@ -58,7 +58,10 @@ function show(data) {
     const li=document.createElement('li'); li.textContent=`${signal.description} +${Math.round(signal.contribution*100)} [${signal.evidence_ids.join(', ')}]`; $('signals').append(li);
   }
   if(!d.fraud_signals.length) { const li=document.createElement('li'); li.textContent='No material contradiction detected.'; $('signals').append(li); }
-  for(const e of data.evidence_store.evidences) record($('evidence'),`${e.evidence_id}: ${e.attributes.field}`,e.claim,`${e.source_ref}${e.attributes.page ? ' - page '+e.attributes.page : ''}${e.attributes.sha256 ? ' - SHA-256 '+e.attributes.sha256 : ''}`);
+  for(const e of data.evidence_store.evidences) {
+    const value=e.source_type==='image' ? {damage_visible:e.attributes.value,regions:e.attributes.regions,damage_types:e.attributes.damage_types,description:e.attributes.excerpt} : e.claim;
+    record($('evidence'),`${e.evidence_id}: ${e.attributes.field}`,value,`${e.source_ref}${e.attributes.page ? ' - page '+e.attributes.page : ''}${e.attributes.sha256 ? ' - SHA-256 '+e.attributes.sha256 : ''}`);
+  }
   for(const clause of data.evidence_store.clauses.filter(c=>d.clause_citations.includes(c.clause_id))) record($('clauses'),`${clause.clause_id} (${clause.evidence_id})`,clause.text,'policy wording');
   $('timing').textContent=`Processing: ${(data.metrics.latency_ms/1000).toFixed(2)} s. Model calls: ${data.metrics.model_calls}. Paid model API cost: ${data.metrics.estimated_model_cost_usd===null ? 'unknown' : '$'+data.metrics.estimated_model_cost_usd}.`;
 }
@@ -66,12 +69,13 @@ function show(data) {
 $('load').onclick=async()=>{
   try {
     $('result').hidden=true;
-    if(!$('sample').value) { $('claim').reset(); photo=repair=null; showFiles(); return; }
+    if(!$('sample').value) { $('claim').reset(); $('contract').required=true; photo=repair=null; showFiles(); return; }
     $('status').textContent='Loading sample…';
     const data=await call('sample',$('sample').value);
     for(const key of fields) $(key).value=data[key];
     $('coverage').value=data.coverage.join(', ');
     for(const id of ['photo','repair','contract_file']) $(id).value='';
+    $('contract').required=true;
     photo=data.photo; repair=data.repair; showFiles();
     $('status').textContent='Synthetic organizer sample loaded.';
   } catch(error) { $('status').textContent=error.message; }
@@ -80,6 +84,7 @@ for(const id of ['photo','repair']) $(id).onchange=()=>{
   if(id==='photo') photo=null; else repair=null;
   showFiles();
 };
+$('contract_file').onchange=()=>{ $('contract').required=!$('contract_file').files.length; };
 $('claim').onsubmit=async event=>{
   event.preventDefault(); $('submit').disabled=true; $('result').hidden=true; $('status').textContent='Assessing…';
   try {
