@@ -1,75 +1,61 @@
-# VeriClaim Hackathon
+---
+title: Claim review
+emoji: 🚗
+colorFrom: blue
+colorTo: gray
+sdk: gradio
+sdk_version: 6.33.0
+python_version: 3.12.12
+app_file: app.py
+base_path: /app/
+---
 
-VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
+# Claim review
 
-Ce depot est le kit de depart des equipes. Il contient le sujet, le perimetre recommande, les contrats d'echange, un dossier de demonstration et la grille d'evaluation.
+A small HackShield prototype: submit a claim, inspect its evidence, and receive
+a coverage recommendation or a request for human review.
 
-## Demarrage rapide
-
-1. Lire [BRIEF.md](BRIEF.md), puis choisir un niveau d'ambition.
-2. Prendre connaissance du contrat [contracts/evidence-store.schema.json](contracts/evidence-store.schema.json).
-3. Executer la chaine sur [data/sample-claim](data/sample-claim/).
-4. Mesurer le resultat avec [EVALUATION.md](EVALUATION.md).
-5. Pour noter les equipes, suivre [EVALUATOR_GUIDE.md](EVALUATOR_GUIDE.md).
-6. Completer [SUBMISSION.md](SUBMISSION.md) avant la soutenance.
-7. Pour le workflow des branches et les acces directs, suivre [COLLABORATION.md](COLLABORATION.md).
-8. Pour les resultats et metriques a fournir, suivre [RESULTS_EXPECTATIONS.md](RESULTS_EXPECTATIONS.md).
-
-## Travail demande aux equipes
-
-Construire un prototype qui transforme un dossier de sinistre automobile en decision exploitable et verifiable.
-
-Le prototype doit au minimum :
-
-- recevoir et valider un dossier de sinistre ;
-- analyser au moins deux modalites, par exemple formulaire + image ou formulaire + document ;
-- produire des conclusions structurees dans l'EvidenceStore ;
-- rechercher les clauses pertinentes du contrat et citer les preuves utilisees ;
-- calculer un score de risque de fraude avec des signaux explicables ;
-- prendre une decision ou orienter le dossier vers une revue humaine ;
-- gerer au moins un fichier manquant, une information contradictoire ou une sortie invalide ;
-- fournir une demonstration, des tests et des mesures ;
-- documenter les choix techniques, les limites, la latence et le cout estime.
-
-Les equipes peuvent choisir le niveau de base, intermediaire ou avance decrit dans [BRIEF.md](BRIEF.md). Elles doivent privilegier une chaine complete et mesuree plutot qu'une couverture superficielle de toutes les modalites.
-
-## Dataset principal recommande
-
-Le projet recommande **VehiDE** pour l'analyse des dommages automobiles. Il contient environ 13 945 photos haute resolution et plus de 32 000 instances annotees. La page du dataset indique une licence Apache 2.0. Les instructions de telechargement reproductibles sont dans [data/vehide/README.md](data/vehide/README.md).
-
-Les images ne sont pas incluses dans GitHub en raison de leur taille ; chaque equipe les telecharge localement.
-
-Le pack de cas synthetiques inclut aussi des declarations, polices, clauses de contrat et resultats attendus pour tester le flux complet : [data/synthetic-dataset/README.md](data/synthetic-dataset/README.md).
-
-
-
-## Principes non negociables
-
-- Les donnees de demonstration sont synthetiques : ne jamais deposer de donnees personnelles reelles.
-- L'arbitre ne lit que l'EvidenceStore, jamais les pieces brutes.
-- Toute affirmation de decision doit citer un `evidence_id` existant.
-- Une sortie invalide doit etre rejetee explicitement et rester observable.
-- Les secrets restent dans un fichier `.env` local et ne sont jamais commites.
-
-## Structure
+## Architecture
 
 ```text
-BRIEF.md                 Sujet et objectifs
-ARCHITECTURE.md          Architecture cible et flux de demo
-DATASETS.md              Donnees autorisees et regles de confidentialite
-EVALUATION.md            Mesures et grille de notation
-SUBMISSION.md            Checklist de rendu des equipes
-EVALUATOR_GUIDE.md       Procedure de notation commune
-contracts/               Contrats JSON de l'interface entre agents
-data/sample-claim/       Dossier synthetique de demonstration
-data/synthetic-dataset/  Cas, polices et contrat synthetiques
-data/vehide/             Instructions pour le dataset image principal
+One HTML form: claim + photo + repair PDF/TXT + policy
+                         |
+                 Python backend (app.py)
+                         |
+          photo -> Qwen3-VL-4B (vision.py)
+          PDF   -> text extraction (claim.py)
+                         |
+              evidence with source references
+                         |
+          policy rules + contradiction checks
+                         |
+           cited decision / human review
 ```
 
-## Services optionnels
+- **Model:** existing pretrained Qwen3-VL-4B, pinned revision, FP16 and audited V5 prompt. No new training.
+- **Backend:** Python only. Gradio supplies the queued ZeroGPU API and serves the HTML in the same private Space.
+- **Frontend:** one page of plain HTML, CSS and JavaScript. No frontend framework or build step.
+- **Decision:** deterministic rules read structured evidence, never raw documents. The model analyzes the photo only.
 
-Une implementation locale est acceptable. Les services suivants sont facultatifs : un fournisseur LLM, Supabase pour la persistance et Langfuse pour la tracabilite. Les equipes doivent documenter leurs choix et les limites de leur prototype.
+## Scope
 
-## Licence des donnees
+The supplied five-clause policy is the supported contract. Different wording,
+missing evidence, unreadable documents or unverified real-photo findings require
+human review. Text PDFs are supported; scanned PDFs need OCR, which is outside
+this minimal version. Amounts are EUR. Fraud risk is an explained heuristic index,
+not a probability or proof of fraud.
 
-Chaque equipe doit verifier la licence des jeux de donnees externes utilises et l'indiquer dans sa presentation. Le dossier `data/sample-claim` est synthetique et fourni uniquement pour la demonstration.
+The four organizer cases are the regression tests. Real photos test vision
+separately from synthetic claim rules. The earlier VehiDE benchmark is historical;
+changing the application does not create a new model score.
+
+## Build sequence
+
+1. Outline architecture and scope.
+2. Implement extraction and claim rules with tests.
+3. Connect the unchanged vision model and queued backend.
+4. Add the upload form and result view.
+5. Verify in Colab, record results and prepare the report.
+
+Each step is committed when implemented. Results are reported after execution.
+Nothing is submitted to the organizers automatically.
