@@ -1,0 +1,20 @@
+{
+  "name": "claim-review",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "test": "node --test test/pipeline.test.js"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438",
+    "sharp": "^0.35.6",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1"
+  }
+}

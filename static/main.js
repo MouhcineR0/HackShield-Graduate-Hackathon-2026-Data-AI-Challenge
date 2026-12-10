@@ -44,22 +44,23 @@ function record(container,title,value,source) {
 }
 
 function show(data) {
+  const d=data.decision;
   result=data; $('result').hidden=false;
-  $('decision').textContent=data.decision.replaceAll('_',' ');
-  $('routing').textContent=`Route: ${data.route.replaceAll('_',' ')}`;
-  $('risk').textContent=`Risk index: ${Math.round(data.fraud_score*100)}/100 (${data.fraud_risk}). Not a probability.`;
-  $('eligible').textContent=data.eligible_amount_eur===null ? 'No payout authorized.' : `Eligible amount: EUR ${data.eligible_amount_eur.toFixed(2)}`;
+  $('decision').textContent=d.decision.replaceAll('_',' ');
+  $('routing').textContent=`Route: ${d.route.replaceAll('_',' ')}`;
+  $('risk').textContent=`Risk index: ${Math.round(d.fraud_score*100)}/100 (${d.fraud_risk}). Not a probability.`;
+  $('eligible').textContent=d.eligible_amount_eur===null ? 'No payout authorized.' : `Eligible amount: EUR ${d.eligible_amount_eur.toFixed(2)}`;
   for(const id of ['reasons','signals','evidence','clauses']) $(id).replaceChildren();
-  for(const reason of data.reasons) {
+  for(const reason of d.reasons) {
     const li=document.createElement('li'); li.textContent=`${reason.text} [${[...reason.evidence_ids,...reason.clause_ids].join(', ')}]`; $('reasons').append(li);
   }
-  for(const signal of data.fraud_signals) {
-    const li=document.createElement('li'); li.textContent=`${signal.text} +${Math.round(signal.weight*100)} [${signal.evidence_ids.join(', ')}]`; $('signals').append(li);
+  for(const signal of d.fraud_signals) {
+    const li=document.createElement('li'); li.textContent=`${signal.description} +${Math.round(signal.contribution*100)} [${signal.evidence_ids.join(', ')}]`; $('signals').append(li);
   }
-  if(!data.fraud_signals.length) { const li=document.createElement('li'); li.textContent='No material contradiction detected.'; $('signals').append(li); }
-  for(const e of data.evidence) record($('evidence'),`${e.id}: ${e.field}`,e.value,`${e.source}${e.page ? ' - page '+e.page : ''}${e.sha256 ? ' - SHA-256 '+e.sha256 : ''}`);
-  for(const clause of data.clauses) record($('clauses'),`${clause.clause_id} (${clause.id})`,clause.value,clause.source);
-  $('timing').textContent=`Processing: ${(data.metrics.processing_ms/1000).toFixed(2)} s. Model calls: ${data.metrics.model_calls}. Paid model API cost: $0.`;
+  if(!d.fraud_signals.length) { const li=document.createElement('li'); li.textContent='No material contradiction detected.'; $('signals').append(li); }
+  for(const e of data.evidence_store.evidences) record($('evidence'),`${e.evidence_id}: ${e.attributes.field}`,e.claim,`${e.source_ref}${e.attributes.page ? ' - page '+e.attributes.page : ''}${e.attributes.sha256 ? ' - SHA-256 '+e.attributes.sha256 : ''}`);
+  for(const clause of data.evidence_store.clauses.filter(c=>d.clause_citations.includes(c.clause_id))) record($('clauses'),`${clause.clause_id} (${clause.evidence_id})`,clause.text,'policy wording');
+  $('timing').textContent=`Processing: ${(data.metrics.latency_ms/1000).toFixed(2)} s. Model calls: ${data.metrics.model_calls}. Paid model API cost: ${data.metrics.estimated_model_cost_usd===null ? 'unknown' : '$'+data.metrics.estimated_model_cost_usd}.`;
 }
 
 $('load').onclick=async()=>{
@@ -69,7 +70,7 @@ $('load').onclick=async()=>{
     $('status').textContent='Loading sample…';
     const data=await call('sample',$('sample').value);
     for(const key of fields) $(key).value=data[key];
-    $('collision_cover').checked=data.coverage.includes('collision_damage');
+    $('coverage').value=data.coverage.join(', ');
     for(const id of ['photo','repair','contract_file']) $(id).value='';
     photo=data.photo; repair=data.repair; showFiles();
     $('status').textContent='Synthetic organizer sample loaded.';
@@ -84,7 +85,7 @@ $('claim').onsubmit=async event=>{
   try {
     const data=Object.fromEntries(fields.map(key=>[key,$(key).value]));
     data.amount=Number(data.amount); data.deductible=Number(data.deductible);
-    data.coverage=$('collision_cover').checked ? ['collision_damage'] : [];
+    data.coverage=$('coverage').value.split(',').map(value=>value.trim()).filter(Boolean);
     const policyFile=await file($('contract_file'));
     if(policyFile) data.contract=await call('document',policyFile);
     const currentPhoto=await file($('photo')) || photo;

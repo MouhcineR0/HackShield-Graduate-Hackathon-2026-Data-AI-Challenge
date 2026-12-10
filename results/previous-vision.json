@@ -1,0 +1,222 @@
+{
+  "status": "verified",
+  "manifest_sha256": "94df760f58ab47c4cf9a79b525d07b62106bcc4d7a26ec5fee576743a33b2f18",
+  "complete_development_configurations": 4,
+  "final_test_count": 300,
+  "final_configuration": {
+    "model_id": "Qwen/Qwen3-VL-4B-Instruct",
+    "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+    "precision": "float16",
+    "max_image_side": 1024,
+    "max_new_tokens": 512,
+    "do_sample": false,
+    "repetition_penalty": 1.1,
+    "seed": 42,
+    "torch_version": "2.14.1+cu130",
+    "transformers_version": "5.27.0",
+    "device": "Tesla T4",
+    "backend_sha256": "7b98984ea85709089e783388eb8b57b16398564b8b008aed9323431b12da16eb",
+    "api_cost_usd": 0,
+    "prompt_version": "damage-v5-audited",
+    "prompt_sha256": "962a5b19621699695486010a5349140405af9074491f0e3937fa57fecbdbe42c",
+    "manifest_sha256": "94df760f58ab47c4cf9a79b525d07b62106bcc4d7a26ec5fee576743a33b2f18",
+    "protocol_sha256": "cb7cf324bd9d181f6dc0504343e99d5bed63320a9e20fc0e6d04958b08e19bb3",
+    "helper_version": "expanded-v2.0",
+    "core_sha256": "2231626da4cba3e25f1917cf8f3ff7c4c217707c1d676311fb4bf6c29a45f188",
+    "negative_confirmation_sha256": null,
+    "export_descriptions": false
+  },
+  "metrics": {
+    "count": 300,
+    "schema_success_rate": 1.0,
+    "schema_failures": 0,
+    "damage_positive": {
+      "count": 300,
+      "micro_precision": 0.6416666666666667,
+      "micro_recall": 0.5651376146788991,
+      "micro_f1": 0.6009756097560975,
+      "macro_f1": 0.6153078226477445,
+      "exact_label_set_accuracy": 0.2866666666666667,
+      "exact_matches": 86,
+      "per_class": {
+        "broken_light": {
+          "tp": 19,
+          "fp": 8,
+          "fn": 30,
+          "support": 49,
+          "precision": 0.7037037037037037,
+          "recall": 0.3877551020408163,
+          "f1": 0.5
+        },
+        "missing_part": {
+          "tp": 47,
+          "fp": 7,
+          "fn": 27,
+          "support": 74,
+          "precision": 0.8703703703703703,
+          "recall": 0.6351351351351351,
+          "f1": 0.734375
+        },
+        "dent": {
+          "tp": 53,
+          "fp": 46,
+          "fn": 41,
+          "support": 94,
+          "precision": 0.5353535353535354,
+          "recall": 0.5638297872340425,
+          "f1": 0.5492227979274611
+        },
+        "tear": {
+          "tp": 59,
+          "fp": 24,
+          "fn": 42,
+          "support": 101,
+          "precision": 0.7108433734939759,
+          "recall": 0.5841584158415841,
+          "f1": 0.6413043478260869
+        },
+        "puncture": {
+          "tp": 35,
+          "fp": 54,
+          "fn": 14,
+          "support": 49,
+          "precision": 0.39325842696629215,
+          "recall": 0.7142857142857143,
+          "f1": 0.5072463768115942
+        },
+        "scratch": {
+          "tp": 54,
+          "fp": 29,
+          "fn": 74,
+          "support": 128,
+          "precision": 0.6506024096385542,
+          "recall": 0.421875,
+          "f1": 0.5118483412322274
+        },
+        "broken_glass": {
+          "tp": 41,
+          "fp": 4,
+          "fn": 9,
+          "support": 50,
+          "precision": 0.9111111111111111,
+          "recall": 0.82,
+          "f1": 0.8631578947368421
+        }
+      },
+      "tp": 308,
+      "fp": 172,
+      "fn": 237
+    },
+    "all_images_multilabel": {
+      "count": 300,
+      "micro_precision": 0.6416666666666667,
+      "micro_recall": 0.5651376146788991,
+      "micro_f1": 0.6009756097560975,
+      "macro_f1": 0.6153078226477445,
+      "exact_label_set_accuracy": 0.2866666666666667,
+      "exact_matches": 86,
+      "per_class": {
+        "broken_light": {
+          "tp": 19,
+          "fp": 8,
+          "fn": 30,
+          "support": 49,
+          "precision": 0.7037037037037037,
+          "recall": 0.3877551020408163,
+          "f1": 0.5
+        },
+        "missing_part": {
+          "tp": 47,
+          "fp": 7,
+          "fn": 27,
+          "support": 74,
+          "precision": 0.8703703703703703,
+          "recall": 0.6351351351351351,
+          "f1": 0.734375
+        },
+        "dent": {
+          "tp": 53,
+          "fp": 46,
+          "fn": 41,
+          "support": 94,
+          "precision": 0.5353535353535354,
+          "recall": 0.5638297872340425,
+          "f1": 0.5492227979274611
+        },
+        "tear": {
+          "tp": 59,
+          "fp": 24,
+          "fn": 42,
+          "support": 101,
+          "precision": 0.7108433734939759,
+          "recall": 0.5841584158415841,
+          "f1": 0.6413043478260869
+        },
+        "puncture": {
+          "tp": 35,
+          "fp": 54,
+          "fn": 14,
+          "support": 49,
+          "precision": 0.39325842696629215,
+          "recall": 0.7142857142857143,
+          "f1": 0.5072463768115942
+        },
+        "scratch": {
+          "tp": 54,
+          "fp": 29,
+          "fn": 74,
+          "support": 128,
+          "precision": 0.6506024096385542,
+          "recall": 0.421875,
+          "f1": 0.5118483412322274
+        },
+        "broken_glass": {
+          "tp": 41,
+          "fp": 4,
+          "fn": 9,
+          "support": 50,
+          "precision": 0.9111111111111111,
+          "recall": 0.82,
+          "f1": 0.8631578947368421
+        }
+      },
+      "tp": 308,
+      "fp": 172,
+      "fn": 237
+    },
+    "binary_presence": {
+      "positive_count": 300,
+      "negative_count": 0,
+      "true_positive": 282,
+      "true_negative": 0,
+      "false_positive": 0,
+      "false_negative": 17,
+      "positive_abstentions": 1,
+      "negative_abstentions": 0,
+      "damage_recall_including_abstentions": 0.94,
+      "negative_specificity_including_abstentions": null,
+      "negative_false_alarm_rate": null,
+      "negative_nonclear_rate": null,
+      "specificity_on_decided": null,
+      "negative_specificity_wilson_95": null,
+      "damage_recall_wilson_95": [
+        0.9071605548470915,
+        0.9617136304753079
+      ]
+    },
+    "negative_label_status": "Not measured: no accepted negative controls in this benchmark",
+    "mean_latency_ms": 4323.372370510012,
+    "p95_latency_ms": 5209.705831000065,
+    "api_cost_usd": 0,
+    "damage_macro_f1_bootstrap_95": [
+      0.5755217118824023,
+      0.6522788567663419
+    ],
+    "bootstrap_method": "Seed 42, image-level resampling; capture groups are unique proxies, not verified vehicle identities."
+  },
+  "limitations": [
+    "Archive consistency does not independently prove historical cell execution order.",
+    "Image-level source-label agreement is not object detection AP or claim-decision accuracy.",
+    "No accepted negative controls: specificity and undamaged-image false-alarm rates are not measured."
+  ]
+}

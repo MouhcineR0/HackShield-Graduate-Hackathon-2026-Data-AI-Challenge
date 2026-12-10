@@ -12,50 +12,60 @@ base_path: /app/
 
 # Claim review
 
-A small HackShield prototype: submit a claim, inspect its evidence, and receive
-a coverage recommendation or a request for human review.
+The existing HackShield prototype, reduced to one claim form and one result view.
 
 ## Architecture
 
 ```text
-One HTML form: claim + photo + repair PDF/TXT + policy
-                         |
-                 Python backend (app.py)
-                         |
-          photo -> Qwen3-VL-4B (vision.py)
-          PDF   -> text extraction (claim.py)
-                         |
-              evidence with source references
-                         |
-          policy rules + contradiction checks
-                         |
-           cited decision / human review
+Single HTML/CSS/JS form
+          |
+Existing Python/Gradio Space backend
+          |                         |
+Existing Qwen3-VL-4B           Existing Node pipeline
+  photo findings        PDF -> evidence -> policy/risk rules
+          |                         |
+          +------ cited result -----+
 ```
 
-- **Model:** existing pretrained Qwen3-VL-4B, pinned revision, FP16 and audited V5 prompt. No new training.
-- **Backend:** Python only. Gradio supplies the queued ZeroGPU API and serves the HTML in the same private Space.
-- **Frontend:** one page of plain HTML, CSS and JavaScript. No frontend framework or build step.
-- **Decision:** deterministic rules read structured evidence, never raw documents. The model analyzes the photo only.
+The existing model, prompt, evidence schema, extraction, policy rules, fraud
+signals and decision validation are reused. This branch removes extra screens,
+experiment tools, build machinery and duplicate application code.
+
+- `app.py`: Space orchestration, narrowed to sample/load/assess.
+- `vision.py`, `vision_json.py`, `damage-prompt.txt`: the same 4B inference and parser.
+- `claim_runner.js` and `src/`: the existing claim pipeline, called through stdin.
+- `static/`: one form and one result view; no frontend framework or build step.
+
+The Space remains private. Its access controls protect the page and API. No token
+is embedded in the website. Node 22.16+ is required; the existing Space has Node 24.
 
 ## Scope
 
-The supplied five-clause policy is the supported contract. Different wording,
-missing evidence, unreadable documents or unverified real-photo findings require
-human review. Text PDFs are supported; scanned PDFs need OCR, which is outside
-this minimal version. Amounts are EUR. Fraud risk is an explained heuristic index,
-not a probability or proof of fraud.
+Inputs: claim fields, a photo, a repair PDF/TXT and policy wording. Outputs:
+coverage/review, evidence, applicable clauses and explained risk signals.
 
-The four organizer cases are the regression tests. Real photos test vision
-separately from synthetic claim rules. The earlier VehiDE benchmark is historical;
-changing the application does not create a new model score.
+The supplied five-clause policy is supported. Different wording, missing evidence,
+unreadable documents or unverified real photos require human review. Scanned PDFs
+need OCR, which is not implemented. Amounts are EUR. Risk is a heuristic index,
+not a probability or proof of fraud. SVG samples use the supplied fixture
+annotations; the 4B model analyzes real photographs.
 
-## Build sequence
+## Checks and results
 
-1. Outline architecture and scope.
-2. Implement extraction and claim rules with tests.
-3. Connect the unchanged vision model and queued backend.
-4. Add the upload form and result view.
-5. Verify in Colab, record results and prepare the report.
+`npm ci` then `npm test` runs the existing core tests. Model and application checks
+remain on Colab. The previous evaluation is in `results/previous-evaluation.json`;
+it is historical, not a new score for this branch. No retraining or repeat VehiDE
+benchmark is needed. Only the reduced interface and connection need a smoke check
+before this replaces the current Space app.
 
-Each step is committed when implemented. Results are reported after execution.
-Nothing is submitted to the organizers automatically.
+## Running
+
+Install the Python requirements and `npm ci`, then start `python app.py` on the
+existing private ZeroGPU Space. The App tab opens the custom page at `/app/`.
+The current deployed app is not changed by pushing this GitHub branch.
+
+## Included data
+
+The organizer's samples remain in `data/`. Historical synthetic and vision
+measurements are in `results/previous-evaluation.json` and `results/previous-vision.json`.
+They are retained from the earlier implementation, not rerun or presented as new results.

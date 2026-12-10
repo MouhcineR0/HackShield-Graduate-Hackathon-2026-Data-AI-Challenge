@@ -1,0 +1,1576 @@
+{
+  "generated_at": "2026-12-09T14:54:51.552Z",
+  "dataset_version": "frozen-v1",
+  "dataset_sha256": "2533fd4c036039c9fdace9fe6e3c27a1cbd710535a0c2ca35ef1cc3481f40ce9",
+  "suites": [
+    {
+      "name": "Official supplied cases",
+      "cases": [
+        {
+          "id": "CLM-SYN-001",
+          "scenario": "Public development regression",
+          "expected": {
+            "decision": "covered",
+            "route": "automatic",
+            "fraud_risk": "low",
+            "required_citations": [
+              "C-01",
+              "C-05"
+            ],
+            "eligible_amount_eur": 1550
+          },
+          "actual": {
+            "decision": "covered",
+            "route": "automatic",
+            "eligible_amount_eur": 1550,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-01",
+              "C-05"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 14.15,
+          "error_count": 0,
+          "failed_stages": []
+        },
+        {
+          "id": "CLM-SYN-002",
+          "scenario": "Public development regression",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "fraud_risk": "unknown",
+            "required_citations": [
+              "C-03"
+            ]
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "unknown",
+            "clause_citations": [
+              "C-03"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 1.73,
+          "error_count": 0,
+          "failed_stages": []
+        },
+        {
+          "id": "CLM-SYN-003",
+          "scenario": "Public development regression",
+          "expected": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "fraud_risk": "high",
+            "required_citations": [
+              "C-01",
+              "C-04"
+            ]
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.95,
+            "fraud_risk": "high",
+            "clause_citations": [
+              "C-01",
+              "C-04"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 2.42,
+          "error_count": 0,
+          "failed_stages": []
+        },
+        {
+          "id": "CLM-SYN-004",
+          "scenario": "Public development regression",
+          "expected": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "fraud_risk": "low",
+            "required_citations": [
+              "C-02"
+            ]
+          },
+          "actual": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-02"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 1,
+          "error_count": 0,
+          "failed_stages": []
+        }
+      ],
+      "metrics": {
+        "total": 4,
+        "passed": 4,
+        "decision_accuracy": 1,
+        "routing_accuracy": 1,
+        "review_rate": 0.5,
+        "automatic_count": 2,
+        "automatic_accuracy": 1,
+        "citation_integrity": 1,
+        "risk_review_precision": 1,
+        "risk_review_recall": 1,
+        "risk_review_f1": 1,
+        "risk_review_confusion": {
+          "true_positive": 1,
+          "false_positive": 0,
+          "true_negative": 3,
+          "false_negative": 0
+        }
+      }
+    },
+    {
+      "name": "Frozen synthetic regression holdout",
+      "cases": [
+        {
+          "id": "HOLDOUT-001",
+          "scenario": "complete_collision",
+          "expected": {
+            "decision": "covered",
+            "route": "automatic",
+            "eligible_amount_eur": 790,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "covered",
+            "route": "automatic",
+            "eligible_amount_eur": 790,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-01",
+              "C-05"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 1.45,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-002",
+          "scenario": "missing_estimate",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "unknown",
+            "clause_citations": [
+              "C-03"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.99,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-003",
+          "scenario": "date_contradiction",
+          "expected": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": true
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.6,
+            "fraud_risk": "high",
+            "clause_citations": [
+              "C-01",
+              "C-04"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 1.37,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-004",
+          "scenario": "amount_contradiction",
+          "expected": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": true
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.6,
+            "fraud_risk": "high",
+            "clause_citations": [
+              "C-01",
+              "C-04"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.99,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-005",
+          "scenario": "mechanical_failure",
+          "expected": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-02"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.99,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-006",
+          "scenario": "outside_policy_dates",
+          "expected": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-01"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 1.01,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-007",
+          "scenario": "no_collision_cover",
+          "expected": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-01"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.91,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-008",
+          "scenario": "deductible_above_loss",
+          "expected": {
+            "decision": "covered",
+            "route": "automatic",
+            "eligible_amount_eur": 0,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "covered",
+            "route": "automatic",
+            "eligible_amount_eur": 0,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-01",
+              "C-05"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.92,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-009",
+          "scenario": "region_disagreement",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.35,
+            "fraud_risk": "medium",
+            "clause_citations": [
+              "C-03"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.9,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-010",
+          "scenario": "no_visible_damage",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-03"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.87,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-011",
+          "scenario": "unreadable_document",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "unknown",
+            "clause_citations": [
+              "C-03"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 1.35,
+          "error_count": 1,
+          "failed_stages": [
+            "attachment_extraction"
+          ],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-012",
+          "scenario": "administrative_date_typo",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.6,
+            "fraud_risk": "high",
+            "clause_citations": [
+              "C-01",
+              "C-04"
+            ]
+          },
+          "passed": false,
+          "citation_integrity": true,
+          "latency_ms": 0.74,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Benign clerical date error established by fixture author; no runtime corroboration is supplied. Known false-positive probe: contradictions alone cannot identify intent."
+        },
+        {
+          "id": "HOLDOUT-013",
+          "scenario": "complete_collision",
+          "expected": {
+            "decision": "covered",
+            "route": "automatic",
+            "eligible_amount_eur": 2025.5,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "covered",
+            "route": "automatic",
+            "eligible_amount_eur": 2025.5,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-01",
+              "C-05"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.81,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-014",
+          "scenario": "missing_estimate",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "unknown",
+            "clause_citations": [
+              "C-03"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.7,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-015",
+          "scenario": "date_contradiction",
+          "expected": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": true
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.6,
+            "fraud_risk": "high",
+            "clause_citations": [
+              "C-01",
+              "C-04"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.72,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-016",
+          "scenario": "amount_contradiction",
+          "expected": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": true
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.6,
+            "fraud_risk": "high",
+            "clause_citations": [
+              "C-01",
+              "C-04"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.73,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-017",
+          "scenario": "mechanical_failure",
+          "expected": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-02"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 1.44,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-018",
+          "scenario": "outside_policy_dates",
+          "expected": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-01"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.82,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-019",
+          "scenario": "no_collision_cover",
+          "expected": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-01"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.91,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-020",
+          "scenario": "deductible_above_loss",
+          "expected": {
+            "decision": "covered",
+            "route": "automatic",
+            "eligible_amount_eur": 0,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "covered",
+            "route": "automatic",
+            "eligible_amount_eur": 0,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-01",
+              "C-05"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.75,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-021",
+          "scenario": "region_disagreement",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.35,
+            "fraud_risk": "medium",
+            "clause_citations": [
+              "C-03"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.79,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-022",
+          "scenario": "no_visible_damage",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-03"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.84,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-023",
+          "scenario": "unreadable_document",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "unknown",
+            "clause_citations": [
+              "C-03"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.71,
+          "error_count": 1,
+          "failed_stages": [
+            "attachment_extraction"
+          ],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-024",
+          "scenario": "administrative_date_typo",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.6,
+            "fraud_risk": "high",
+            "clause_citations": [
+              "C-01",
+              "C-04"
+            ]
+          },
+          "passed": false,
+          "citation_integrity": true,
+          "latency_ms": 0.76,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Benign clerical date error established by fixture author; no runtime corroboration is supplied. Known false-positive probe: contradictions alone cannot identify intent."
+        },
+        {
+          "id": "HOLDOUT-025",
+          "scenario": "complete_collision",
+          "expected": {
+            "decision": "covered",
+            "route": "automatic",
+            "eligible_amount_eur": 5100,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "covered",
+            "route": "automatic",
+            "eligible_amount_eur": 5100,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-01",
+              "C-05"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.75,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-026",
+          "scenario": "missing_estimate",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "unknown",
+            "clause_citations": [
+              "C-03"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.62,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-027",
+          "scenario": "date_contradiction",
+          "expected": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": true
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.6,
+            "fraud_risk": "high",
+            "clause_citations": [
+              "C-01",
+              "C-04"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.86,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-028",
+          "scenario": "amount_contradiction",
+          "expected": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": true
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.6,
+            "fraud_risk": "high",
+            "clause_citations": [
+              "C-01",
+              "C-04"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.73,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-029",
+          "scenario": "mechanical_failure",
+          "expected": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-02"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.75,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-030",
+          "scenario": "outside_policy_dates",
+          "expected": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-01"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.73,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-031",
+          "scenario": "no_collision_cover",
+          "expected": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-01"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 1.01,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-032",
+          "scenario": "deductible_above_loss",
+          "expected": {
+            "decision": "covered",
+            "route": "automatic",
+            "eligible_amount_eur": 0,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "covered",
+            "route": "automatic",
+            "eligible_amount_eur": 0,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-01",
+              "C-05"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.82,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-033",
+          "scenario": "region_disagreement",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.35,
+            "fraud_risk": "medium",
+            "clause_citations": [
+              "C-03"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.71,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-034",
+          "scenario": "no_visible_damage",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-03"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.77,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-035",
+          "scenario": "unreadable_document",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "unknown",
+            "clause_citations": [
+              "C-03"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.73,
+          "error_count": 1,
+          "failed_stages": [
+            "attachment_extraction"
+          ],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-036",
+          "scenario": "administrative_date_typo",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.6,
+            "fraud_risk": "high",
+            "clause_citations": [
+              "C-01",
+              "C-04"
+            ]
+          },
+          "passed": false,
+          "citation_integrity": true,
+          "latency_ms": 0.69,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Benign clerical date error established by fixture author; no runtime corroboration is supplied. Known false-positive probe: contradictions alone cannot identify intent."
+        },
+        {
+          "id": "HOLDOUT-037",
+          "scenario": "complete_collision",
+          "expected": {
+            "decision": "covered",
+            "route": "automatic",
+            "eligible_amount_eur": 11850,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "covered",
+            "route": "automatic",
+            "eligible_amount_eur": 11850,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-01",
+              "C-05"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 1.37,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-038",
+          "scenario": "missing_estimate",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "unknown",
+            "clause_citations": [
+              "C-03"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.65,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-039",
+          "scenario": "date_contradiction",
+          "expected": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": true
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.6,
+            "fraud_risk": "high",
+            "clause_citations": [
+              "C-01",
+              "C-04"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 1.3,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-040",
+          "scenario": "amount_contradiction",
+          "expected": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": true
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.6,
+            "fraud_risk": "high",
+            "clause_citations": [
+              "C-01",
+              "C-04"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.69,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-041",
+          "scenario": "mechanical_failure",
+          "expected": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-02"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 1.38,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-042",
+          "scenario": "outside_policy_dates",
+          "expected": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-01"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.71,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-043",
+          "scenario": "no_collision_cover",
+          "expected": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-01"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.73,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-044",
+          "scenario": "deductible_above_loss",
+          "expected": {
+            "decision": "covered",
+            "route": "automatic",
+            "eligible_amount_eur": 0,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "covered",
+            "route": "automatic",
+            "eligible_amount_eur": 0,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-01",
+              "C-05"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.68,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-045",
+          "scenario": "region_disagreement",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.35,
+            "fraud_risk": "medium",
+            "clause_citations": [
+              "C-03"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.69,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-046",
+          "scenario": "no_visible_damage",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "low",
+            "clause_citations": [
+              "C-03"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.66,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-047",
+          "scenario": "unreadable_document",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "unknown",
+            "clause_citations": [
+              "C-03"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.68,
+          "error_count": 1,
+          "failed_stages": [
+            "attachment_extraction"
+          ],
+          "annotation": "Synthetic scenario expectation assigned before evaluation; not a verified real-world fraud label."
+        },
+        {
+          "id": "HOLDOUT-048",
+          "scenario": "administrative_date_typo",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_review_required": false
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.6,
+            "fraud_risk": "high",
+            "clause_citations": [
+              "C-01",
+              "C-04"
+            ]
+          },
+          "passed": false,
+          "citation_integrity": true,
+          "latency_ms": 1.13,
+          "error_count": 0,
+          "failed_stages": [],
+          "annotation": "Benign clerical date error established by fixture author; no runtime corroboration is supplied. Known false-positive probe: contradictions alone cannot identify intent."
+        }
+      ],
+      "metrics": {
+        "total": 48,
+        "passed": 44,
+        "decision_accuracy": 1,
+        "routing_accuracy": 0.9166666666666666,
+        "review_rate": 0.5833333333333334,
+        "automatic_count": 20,
+        "automatic_accuracy": 1,
+        "citation_integrity": 1,
+        "risk_review_precision": 0.6666666666666666,
+        "risk_review_recall": 1,
+        "risk_review_f1": 0.8,
+        "risk_review_confusion": {
+          "true_positive": 8,
+          "false_positive": 4,
+          "true_negative": 36,
+          "false_negative": 0
+        }
+      }
+    },
+    {
+      "name": "Input resilience",
+      "cases": [
+        {
+          "id": "PERTURB-missing_document",
+          "scenario": "missing_document",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review"
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "unknown",
+            "clause_citations": [
+              "C-03"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.62,
+          "error_count": 0,
+          "failed_stages": []
+        },
+        {
+          "id": "PERTURB-unreadable_image",
+          "scenario": "unreadable_image",
+          "expected": {
+            "decision": "undetermined",
+            "route": "human_review"
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.05,
+            "fraud_risk": "unknown",
+            "clause_citations": [
+              "C-03"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 2.59,
+          "error_count": 1,
+          "failed_stages": [
+            "attachment_extraction"
+          ]
+        },
+        {
+          "id": "PERTURB-date_conflict",
+          "scenario": "date_conflict",
+          "expected": {
+            "decision": "undetermined",
+            "route": "fraud_review"
+          },
+          "actual": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "eligible_amount_eur": null,
+            "fraud_score": 0.6,
+            "fraud_risk": "high",
+            "clause_citations": [
+              "C-01",
+              "C-04"
+            ]
+          },
+          "passed": true,
+          "citation_integrity": true,
+          "latency_ms": 0.68,
+          "error_count": 0,
+          "failed_stages": []
+        }
+      ],
+      "metrics": {
+        "total": 3,
+        "passed": 3,
+        "decision_accuracy": 1,
+        "routing_accuracy": 1,
+        "review_rate": 1,
+        "automatic_count": 0,
+        "automatic_accuracy": null,
+        "citation_integrity": 1,
+        "risk_review_precision": 1,
+        "risk_review_recall": 1,
+        "risk_review_f1": 1,
+        "risk_review_confusion": {
+          "true_positive": 1,
+          "false_positive": 0,
+          "true_negative": 2,
+          "false_negative": 0
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "total": 55,
+    "passed": 51,
+    "decision_accuracy": 1,
+    "routing_accuracy": 0.9272727272727272,
+    "review_rate": 0.6,
+    "automatic_count": 22,
+    "automatic_accuracy": 1,
+    "citation_integrity": 1,
+    "risk_review_precision": 0.7142857142857143,
+    "risk_review_recall": 1,
+    "risk_review_f1": 0.8333333333333333,
+    "risk_review_confusion": {
+      "true_positive": 10,
+      "false_positive": 4,
+      "true_negative": 41,
+      "false_negative": 0
+    },
+    "mean_latency_ms": 1.190909090909091,
+    "p95_latency_ms": 2.42,
+    "processing_issue_rate": 0.09090909090909091,
+    "stage_issue_counts": {
+      "attachment_extraction": 5
+    },
+    "external_model_cost_usd": 0,
+    "model_calls": 0,
+    "independently_audited_semantic_citation_support": null
+  },
+  "notes": [
+    "All inputs are synthetic; this is not a real-world coverage or fraud benchmark.",
+    "The frozen set is authored alongside the implementation and is not independent external validation. Its bytes and labels are committed and hashed.",
+    "Public cases are development regressions. Neither they nor frozen fixture labels are loaded by the runtime pipeline.",
+    "Risk-review metrics measure review-routing labels, not confirmed fraud. Benign administrative date errors intentionally probe false positives.",
+    "Citation integrity checks existence plus deterministic rule-output validation; independent semantic support auditing has not been measured.",
+    "Latency is a single local pass using synthetic SVG annotations and text documents. Photograph-model latency, OCR, and hosting costs are not measured."
+  ]
+}
