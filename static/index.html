@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claim review</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./main.js" defer></script>
+</head>
+<body>
+<main>
+  <header><h1>Claim review</h1><p>Submit a claim and check the evidence behind the recommendation.</p></header>
+  <div class="samples">
+    <label>Organizer sample<select id="sample"><option value="">New claim</option><option>CLM-SYN-001</option><option>CLM-SYN-002</option><option>CLM-SYN-003</option><option>CLM-SYN-004</option></select></label>
+    <button id="load" type="button">Load</button>
+  </div>
+  <div class="columns">
+    <form id="claim">
+      <h2>Claim details</h2>
+      <label>Claim reference<input id="claim_id" required maxlength="100"></label>
+      <div class="row">
+        <label>Accident date<input id="incident_date" type="date" required></label>
+        <label>Event<select id="incident_type"><option value="collision">Collision</option><option value="mechanical_failure">Mechanical failure</option><option value="other">Other</option></select></label>
+      </div>
+      <label>What happened?<textarea id="description" rows="3" required maxlength="6000"></textarea></label>
+      <label>Claimed amount (EUR)<input id="amount" type="number" min="0" max="100000000" step="0.01" required></label>
+      <label>Damage photo<input id="photo" type="file" accept=".jpg,.jpeg,.png,.webp,.svg"></label>
+      <label>Repair estimate<input id="repair" type="file" accept=".pdf,.txt"></label>
+      <p id="files" class="muted"></p>
+      <details open>
+        <summary>Policy details</summary>
+        <p class="muted">The sample uses the organizer's demo policy. Replace its details for another claim.</p>
+        <label>Policy reference<input id="policy_id" required maxlength="100"></label>
+        <div class="row"><label>Valid from<input id="effective_from" type="date" required></label><label>Valid until<input id="effective_to" type="date" required></label></div>
+        <label>Deductible (EUR)<input id="deductible" type="number" min="0" max="100000000" step="0.01" required></label>
+        <label class="check"><input id="collision_cover" type="checkbox"> Collision damage covered</label>
+        <label>Policy wording file (optional)<input id="contract_file" type="file" accept=".pdf,.txt,.md"></label>
+        <label>Policy wording<textarea id="contract" rows="5" required maxlength="100000"></textarea></label>
+      </details>
+      <p class="muted">Use authorized, redacted files. Each file is limited to 5 MB. Photo findings require human verification.</p>
+      <button id="submit" type="submit">Assess claim</button>
+    </form>
+    <section id="output" aria-live="polite">
+      <h2>Result</h2><p id="status">Load a sample or enter a claim.</p>
+      <div id="result" hidden>
+        <h3 id="decision"></h3><p id="routing"></p><p id="risk"></p><p id="eligible"></p>
+        <h3>Reasons</h3><ul id="reasons"></ul>
+        <h3>Risk indicators</h3><ul id="signals"></ul>
+        <h3>Evidence</h3><div id="evidence"></div>
+        <h3>Policy clauses</h3><div id="clauses"></div>
+        <p id="timing" class="muted"></p><button id="download" type="button">Download result JSON</button>
+      </div>
+    </section>
+  </div>
+  <footer>HackShield prototype. Risk scores are heuristic indices, not proof of fraud. Other contracts and scanned PDFs require review.</footer>
+</main>
+</body>
+</html>
