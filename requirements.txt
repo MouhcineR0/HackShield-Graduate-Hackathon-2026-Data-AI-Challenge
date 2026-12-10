@@ -1,0 +1,8 @@
+# Hugging Face supplies its compatible spaces package.
+gradio==6.33.0
+torch==2.13.0
+torchvision==0.28.0
+transformers==5.27.0
+accelerate>=1.10,<2
+pillow>=11,<13
+pypdf==6.5.0
