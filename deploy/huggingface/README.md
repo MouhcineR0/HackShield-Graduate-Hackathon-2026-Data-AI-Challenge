@@ -20,7 +20,7 @@ Assess a synthetic automobile claim and inspect the supporting evidence, policy
 clauses and risk indicators. Use **Load case** to try the organizer's four cases.
 
 - [Official source branch: BRANCH_rengar](https://github.com/MouhcineR0/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/BRANCH_rengar)
-- [Report and results](https://github.com/MouhcineR0/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/blob/BRANCH_rengar/docs/report/Rengar_Vericlaim_Report.pdf)
+- [Completed report](https://github.com/MouhcineR0/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/blob/BRANCH_rengar/Rengar_Vericlaim_Report.pdf)
 - [Demo walkthrough](https://github.com/MouhcineR0/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/blob/BRANCH_rengar/docs/DEMO.md)
 
 Use authorized, redacted test files. Real-photo findings require human verification.

@@ -6,11 +6,11 @@ explained fraud-risk index.
 
 **Submission branch: [`BRANCH_rengar`](https://github.com/MouhcineR0/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/tree/BRANCH_rengar).**
 The integration branch `rengar` contains the same final code. Both preserve the
-history of `BRANCH_SQUAD_VERICLAIM_MINIMAL` and `feature/frontend`.
+history of `feat/huggingface-claim-pipeline` and `feature/frontend`.
 
 - **[Open the live frontend](https://itzoverdark-ai-hackathon.hf.space/app/)** - public, no repository invitation needed.
 - [Hugging Face Space](https://huggingface.co/spaces/itzoverdark/AI-Hackathon) - hosting page and App tab.
-- [PDF report](docs/report/Rengar_Vericlaim_Report.pdf) - registered member/email fields still need completion.
+- [Completed PDF report](Rengar_Vericlaim_Report.pdf) - includes the registered team and both members' names and registration emails.
 - [Results and limitations](docs/RESULTS.md) - separates current live checks from historical experiments.
 - [Two-minute demo](docs/DEMO.md) and [delivery checklist](SUBMISSION.md).
 
@@ -132,8 +132,9 @@ committed. Historical recorded results are identified explicitly in `results/`.
   they exclude hosting/compute and do not imply unlimited free capacity.
 
 Use authorized, redacted files only. Keep passwords, tokens, real customer files
-and registration emails out of the public repository. Team identity placeholders
-can be replaced in a separate private report export as described in `SUBMISSION.md`.
+and unauthorized datasets out of the public repository. The submission PDF
+contains the required team registration table. Report regeneration instructions
+are in `SUBMISSION.md`; filled source metadata stays in the ignored output folder.
 
 The French brief, grading guide and architecture reference are retained from the
 organizer; the implementation and its actual scope are described above.

@@ -22,30 +22,29 @@ latest delivery clarification. Complete delivery before the organizer's cutoff.
 - Fresh live synthetic-case results and a successful remote build/core-test record.
 - Historical real-photo benchmark, source/protocol details and known false positives.
 - Demonstration walkthrough and limitations.
-- PDF report: `docs/report/Rengar_Vericlaim_Report.pdf`.
+- Completed PDF report at the repository root: `Rengar_Vericlaim_Report.pdf`.
 
 The live app supplements the required source branch and PDF. It gives reviewers a
 direct demonstration without installing or building the project.
 
-## Required team identity fields
+## Completed report and regeneration
 
-The report uses registered squad name `rengar`. Member names and registration
-emails remain explicit placeholders, as requested. Replace these fields before
-actually delivering the PDF. The two example rows do not establish the final team
-size; use exactly the registered membership.
+The committed report contains registered squad name `rengar`, both members' full
+names and their registration emails. It is the completed submission PDF.
 
-To keep registration emails outside the public Git repository, copy
-`docs/report/team.json` to `output/team.json`, fill the local copy, and export:
+`docs/report/team.json` is a metadata template. For regeneration, copy it to the
+ignored `output/team.json`, fill the local copy, and export:
 
 ```sh
 python -m pip install reportlab
 python scripts/build_report.py --team output/team.json --output output/Rengar_Vericlaim_Report.pdf
 ```
 
-Send that completed private PDF through the organizer's delivery channel. The
-tracked PDF is the review copy with identity placeholders. Do not commit actual
-registration emails, passwords, deployment tokens, customer records, model weights
-or unauthorized dataset images.
+The final PDF is published at the repository root as `Rengar_Vericlaim_Report.pdf`
+on the official branch. An identical copy remains at
+`docs/report/Rengar_Vericlaim_Report.pdf` for existing links. Keep passwords,
+deployment tokens, customer records, model weights and unauthorized dataset images
+out of the repository.
 
 No email to the organizers and no separate final submission is performed by the
 repository-preparation workflow. The quoted instructions specify review directly
