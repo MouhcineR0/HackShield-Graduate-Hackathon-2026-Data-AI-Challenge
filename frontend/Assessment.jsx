@@ -131,7 +131,7 @@ export function Assessment() {
             aria-hidden="true"
           ></div>
           <h3>Connecting the evidence.</h3>
-          <p id="processing-description">Preparing your dossierâ€¦</p>
+          <p id="processing-description">Preparing your dossier…</p>
           <span
             id="elapsed"
             className="elapsed inline-block mt-[23px] text-[12px] text-[#6f8b89] bg-[#edf6f3] rounded-[20px] [padding:4px_12px] [font-variant-numeric:tabular-nums]"

@@ -45,7 +45,7 @@ export function ClaimForm() {
             <label>
               Claimed amount
               <div className="input-affix flex items-center [border:1px_solid_#d7e1e6] rounded-[7px] mt-[7px] [padding:0_12px] gap-[9px] text-[14px] font-normal text-[var(--muted)]">
-                <span>â‚¬</span>
+                <span>€</span>
                 <input
                   id="amount"
                   type="number"
@@ -64,7 +64,7 @@ export function ClaimForm() {
             <textarea
               id="description"
               rows="3"
-              placeholder="Describe the incident, where the vehicle was hit, and any relevant detailsâ€¦"
+              placeholder="Describe the incident, where the vehicle was hit, and any relevant details…"
               required
               maxLength="6000"
             ></textarea>
@@ -120,7 +120,7 @@ export function ClaimForm() {
                   <strong id="photo-name">
                     Drop a photo, or <span>browse</span>
                   </strong>
-                  <small id="photo-hint">JPG, PNG or WebP Â· up to 5 MB</small>
+                  <small id="photo-hint">JPG, PNG or WebP · up to 5 MB</small>
                 </span>
               </label>
             </div>
@@ -156,7 +156,7 @@ export function ClaimForm() {
                   <strong id="repair-name">
                     Drop a document, or <span>browse</span>
                   </strong>
-                  <small id="repair-hint">PDF or TXT Â· up to 5 MB</small>
+                  <small id="repair-hint">PDF or TXT · up to 5 MB</small>
                 </span>
               </label>
             </div>
@@ -204,7 +204,7 @@ export function ClaimForm() {
               <label>
                 Deductible
                 <div className="input-affix flex items-center [border:1px_solid_#d7e1e6] rounded-[7px] mt-[7px] [padding:0_12px] gap-[9px] text-[14px] font-normal text-[var(--muted)]">
-                  <span>â‚¬</span>
+                  <span>€</span>
                   <input
                     id="deductible"
                     type="number"

@@ -27,10 +27,10 @@ export function CasePicker() {
           </label>
           <select id="sample">
             <option value="">Choose a demo case</option>
-            <option value="CLM-SYN-001">001 Â· Covered collision</option>
-            <option value="CLM-SYN-002">002 Â· Missing document</option>
-            <option value="CLM-SYN-003">003 Â· Conflicting evidence</option>
-            <option value="CLM-SYN-004">004 Â· Mechanical exclusion</option>
+            <option value="CLM-SYN-001">001 · Covered collision</option>
+            <option value="CLM-SYN-002">002 · Missing document</option>
+            <option value="CLM-SYN-003">003 · Conflicting evidence</option>
+            <option value="CLM-SYN-004">004 · Mechanical exclusion</option>
           </select>
           <button
             id="load"

@@ -8,6 +8,7 @@
   },
   "scripts": {
     "test": "node --test test/pipeline.test.js",
+    "evaluate": "node scripts/evaluate.js",
     "build": "esbuild frontend/main.jsx --bundle --minify --outfile=static/main.js && tailwindcss -i frontend/style.css -o static/style.css --minify"
   },
   "dependencies": {
