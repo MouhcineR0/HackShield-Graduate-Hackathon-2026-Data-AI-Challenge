@@ -7,14 +7,21 @@
     "node": ">=22.16.0"
   },
   "scripts": {
-    "test": "node --test test/pipeline.test.js"
+    "test": "node --test test/pipeline.test.js",
+    "build": "esbuild frontend/main.jsx --bundle --minify --outfile=static/main.js && tailwindcss -i frontend/style.css -o static/style.css --minify"
   },
   "dependencies": {
+    "axios": "^1.22.0",
     "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "sharp": "^0.35.6",
     "zod": "^4.1.0"
   },
   "devDependencies": {
-    "ajv": "^8.17.1"
+    "@tailwindcss/cli": "^4.3.5",
+    "ajv": "^8.17.1",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5"
   }
 }
