@@ -1,0 +1,87 @@
+{
+  "scope": "Selected historical source-label agreement examples; no photos redistributed.",
+  "examples": {
+    "correct_source_agreement": [
+      {
+        "sample_id": "VEH-V2-TEST-002",
+        "expected_labels": [
+          "dent",
+          "missing_part"
+        ],
+        "predicted_labels": [
+          "dent",
+          "missing_part"
+        ],
+        "missing_labels": [],
+        "extra_labels": [],
+        "predicted_damage_visible": true,
+        "quality": "usable",
+        "self_rated_confidence": 0.95
+      }
+    ],
+    "false_no_damage": [
+      {
+        "sample_id": "VEH-V2-TEST-014",
+        "expected_labels": [
+          "broken_glass"
+        ],
+        "predicted_labels": [],
+        "missing_labels": [
+          "broken_glass"
+        ],
+        "extra_labels": [],
+        "predicted_damage_visible": false,
+        "quality": "usable",
+        "self_rated_confidence": 1
+      }
+    ],
+    "extra_puncture_label": [
+      {
+        "sample_id": "VEH-V2-TEST-003",
+        "expected_labels": [
+          "dent",
+          "scratch",
+          "tear"
+        ],
+        "predicted_labels": [
+          "dent",
+          "puncture",
+          "tear"
+        ],
+        "missing_labels": [
+          "scratch"
+        ],
+        "extra_labels": [
+          "puncture"
+        ],
+        "predicted_damage_visible": true,
+        "quality": "usable",
+        "self_rated_confidence": 0.9
+      }
+    ],
+    "missed_scratch_label": [
+      {
+        "sample_id": "VEH-V2-TEST-003",
+        "expected_labels": [
+          "dent",
+          "scratch",
+          "tear"
+        ],
+        "predicted_labels": [
+          "dent",
+          "puncture",
+          "tear"
+        ],
+        "missing_labels": [
+          "scratch"
+        ],
+        "extra_labels": [
+          "puncture"
+        ],
+        "predicted_damage_visible": true,
+        "quality": "usable",
+        "self_rated_confidence": 0.9
+      }
+    ]
+  }
+}

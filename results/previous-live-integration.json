@@ -1,0 +1,82 @@
+{
+  "scope": "Historical deployment smoke check recorded before the Space became public; not a new benchmark.",
+  "record": {
+    "space": "itzoverdark/AI-Hackathon",
+    "checks": [
+      {
+        "asset": "/app/",
+        "passed": true
+      },
+      {
+        "asset": "/app/main.js",
+        "passed": true
+      },
+      {
+        "asset": "/app/style.css",
+        "passed": true
+      },
+      {
+        "case": "CLM-SYN-001",
+        "decision": "covered",
+        "route": "automatic",
+        "latency_ms": 417.45,
+        "passed": true
+      },
+      {
+        "case": "CLM-SYN-002",
+        "decision": "undetermined",
+        "route": "human_review",
+        "latency_ms": 420.74,
+        "passed": true
+      },
+      {
+        "case": "CLM-SYN-003",
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "latency_ms": 397.03,
+        "passed": true
+      },
+      {
+        "case": "CLM-SYN-004",
+        "decision": "not_covered",
+        "route": "automatic",
+        "latency_ms": 385.77,
+        "passed": true
+      },
+      {
+        "case": "repair PDF extraction",
+        "passed": true
+      },
+      {
+        "case": "real photo with repair PDF",
+        "passed": true,
+        "damage_types": [
+          "dent",
+          "puncture",
+          "missing_part"
+        ],
+        "regions": [
+          "front"
+        ],
+        "route": "human_review",
+        "metrics": {
+          "latency_ms": 8113.61,
+          "estimated_model_cost_usd": 0,
+          "cost_scope": "External model tokens only. Local compute and hosting excluded.",
+          "model_calls": 1,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "evidence_count": 20,
+          "citation_integrity": true
+        }
+      },
+      {
+        "case": "invalid input rejected",
+        "passed": true
+      }
+    ],
+    "commit": "1b5eee3d52305a7a8a2be6f5abf58a8837fb76bc",
+    "private": true,
+    "hardware": "zero-a10g"
+  }
+}
