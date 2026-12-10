@@ -1,0 +1,25 @@
+import React from "react";
+
+export function Assessment() {
+  return (<>
+<aside id="output" className="assessment-panel panel" aria-label="Claim assessment" aria-busy="false">
+        <div className="assessment-heading"><h2>Assessment</h2><span className="state-badge" id="assessment-state">Awaiting dossier</span></div>
+        <div id="empty-state" className="empty-state">
+          <div className="vehicle-illustration" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none"><rect x="25" y="24" width="270" height="144" rx="20" fill="#edf6f5"/><path d="M49 56V43h16m206 13V43h-16M49 135v13h16m206-13v13h-16" stroke="#80bab1" strokeWidth="2" strokeLinecap="round"/><path d="m80 104 13-34a12 12 0 0 1 11-7h106a12 12 0 0 1 11 7l13 34" fill="white" stroke="#3d6f77" strokeWidth="2.5"/><path d="m103 75-8 25h126l-9-25z" fill="#d0e7e5"/><path d="M76 104h161a10 10 0 0 1 10 10v21H66v-21a10 10 0 0 1 10-10Z" fill="white" stroke="#3d6f77" strokeWidth="2.5"/><path d="M76 135v12h20v-12m123 0v12h20v-12" fill="#3d6f77"/><rect x="77" y="113" width="28" height="10" rx="4" fill="#b9d9d6"/><rect x="207" y="113" width="28" height="10" rx="4" fill="#b9d9d6"/><path d="M130 121h53M72 95H61m179 0h12" stroke="#3d6f77" strokeWidth="3" strokeLinecap="round"/><circle cx="251" cy="63" r="22" fill="#087e78" stroke="#fff" strokeWidth="5"/><path d="m242 63 6 6 12-13" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/></svg></div>
+          <p className="eyebrow">FROM EVIDENCE TO UNDERSTANDING</p><h3>A decision you can follow.</h3><p>Complete the dossier to see the recommendation, the risk indicators, and the evidence behind each conclusion.</p>
+          <div className="expectation-list"><div><svg className="icon"><use href="#i-check"/></svg><span>Coverage &amp; review recommendation</span></div><div><svg className="icon"><use href="#i-check"/></svg><span>Explained risk indicators</span></div><div><svg className="icon"><use href="#i-check"/></svg><span>Evidence &amp; policy references</span></div></div>
+        </div>
+        <div id="processing-state" className="processing-state" hidden><div className="spinner" aria-hidden="true"></div><h3>Connecting the evidence.</h3><p id="processing-description">Preparing your dossier…</p><span id="elapsed" className="elapsed">0s elapsed</span></div>
+        <div id="result" hidden>
+          <div className="decision-card" id="decision-card"><div className="decision-topline"><span className="eyebrow">RECOMMENDATION</span><svg className="icon" id="decision-icon"><use href="#i-check"/></svg></div><h3 id="decision" tabIndex="-1"></h3><p id="routing"></p><div id="payout" className="payout" hidden><span>Eligible amount</span><strong id="eligible"></strong></div></div>
+          <div className="risk-summary"><div className="risk-topline"><span>Fraud-risk index</span><span id="risk-level" className="risk-level"></span><strong id="risk"></strong></div><div className="risk-track"><span id="risk-fill"></span></div><p>A heuristic indicator, not a probability or proof of fraud.</p></div>
+          <div className="result-tabs" role="tablist" aria-label="Assessment details"><button id="tab-summary" role="tab" aria-selected="true" aria-controls="view-summary" type="button" tabIndex="0">Summary</button><button id="tab-evidence" role="tab" aria-selected="false" aria-controls="view-evidence" type="button" tabIndex="-1">Evidence <span id="evidence-count"></span></button><button id="tab-policy" role="tab" aria-selected="false" aria-controls="view-policy" type="button" tabIndex="-1">Policy <span id="clause-count"></span></button></div>
+          <section id="view-summary" className="tab-panel" role="tabpanel" aria-labelledby="tab-summary"><div id="photo-findings" className="photo-findings" hidden></div><h4>Why this recommendation?</h4><ul id="reasons" className="reason-list"></ul><h4>Risk indicators</h4><ul id="signals" className="signal-list"></ul></section>
+          <section id="view-evidence" className="tab-panel" role="tabpanel" aria-labelledby="tab-evidence" hidden><p className="tab-intro">The extracted facts used in this assessment. Open provenance to inspect the source fingerprint.</p><div id="evidence"></div></section>
+          <section id="view-policy" className="tab-panel" role="tabpanel" aria-labelledby="tab-policy" hidden><p className="tab-intro">Policy clauses referenced by the recommendation.</p><div id="clauses"></div></section>
+          <div className="result-footer"><div className="timing"><svg className="icon"><use href="#i-clock"/></svg><span id="timing"></span></div><button id="download" className="button button-secondary" type="button"><svg className="icon"><use href="#i-download"/></svg>Download assessment</button><p id="cost-note" className="cost-note"></p></div>
+        </div>
+        <div className="assessment-footnote"><svg className="icon"><use href="#i-info"/></svg><p>Decision support, with a human in the loop. Real-photo findings require verification.</p></div>
+      </aside>
+  </>);
+}
