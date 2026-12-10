@@ -1,71 +1,91 @@
----
-title: Claim review
-emoji: 🚗
-colorFrom: blue
-colorTo: gray
-sdk: gradio
-sdk_version: 6.33.0
-python_version: 3.12.12
-app_file: app.py
-base_path: /app/
----
+# VeriClaim
 
-# Claim review
+VeriClaim is an automobile insurance claim-review prototype built for HackShield E2. A reviewer enters the incident details, attaches supporting evidence, and supplies the policy terms. The assessment shows whether the policy covers the claim, which evidence supports that conclusion, and whether a person needs to review the file.
 
-The existing HackShield prototype, reduced to one claim form and one result view.
+For example, a covered collision with a €1,850 repair estimate and a €300 policy deductible produces a **€1,550 eligible amount**. The reviewer can follow the citations back to the estimate and the deductible clause, then download the assessment as JSON.
 
-## Architecture
+**Verified on the supplied cases:** all four matched the expected coverage decision, route, risk label and required clause citations. Two received automatic decisions, one needed missing evidence, and one went to fraud review. All four ran with zero model calls because the organizer supplies annotated illustrations. The [30 automated tests](test/pipeline.test.js) also check forged citations, invalid dates, conflicting documents and malformed model responses. These figures describe the synthetic test set.
 
-```text
-Single HTML/CSS/JS form
-          |
-Existing Python/Gradio Space backend
-          |                         |
-Existing Qwen3-VL-4B           Existing Node pipeline
-  photo findings        PDF -> evidence -> policy/risk rules
-          |                         |
-          +------ cited result -----+
+## System design
+
+**Rendering:** the Space serves an HTML shell and compiled assets. React mounts the workspace in the browser with `createRoot`. Submitting a claim starts a Gradio job and returns an event ID. The browser listens for completion and updates the assessment panel without reloading the page. [React entry point](frontend/main.jsx) · [API client](frontend/api.js)
+
+The vision model describes visible vehicle damage. The Node.js pipeline makes the coverage recommendation from structured evidence. Missing documents can trigger human review. Material contradictions can trigger fraud review. The risk index expresses the strength of the configured signals and does not establish fraud.
+
+## Screenshots
+
+**Claim workspace.** Load an organizer case or enter a new dossier. The assessment panel sits beside the claim form on desktop and below it on mobile.
+
+![Desktop claim workspace showing the sample picker, incident fields and assessment panel](docs/screenshots/workspace.png)
+
+**Example output on mobile.** For synthetic case `CLM-SYN-001`, the app recommends coverage, calculates €1,550 after the deductible and reports a low risk index of 5/100. The Summary, Evidence and Policy tabs let the reviewer inspect the reasoning.
+
+![Mobile assessment showing the €1,550 eligible amount, low risk index and cited reasons](./docs/screenshots/covered-claim.png)
+
+## Setup
+
+### Environment variables
+
+**You can clone the published branch, build the frontend and run all four synthetic claims without creating a `.env` file.** The standard Gradio Space also requires **zero project API keys**. For that deployment, enable ZeroGPU hardware and allow the runtime to download the public Qwen model. The starter [environment template](.env.example) contains optional placeholders for LLM, Supabase and Langfuse integrations. Leave them empty for the documented Space and test commands.
+
+| What you want to run | Variables to set |
+| --- | --- |
+| React build, Node tests, or the four supplied claims | None |
+| The full Gradio app on a ZeroGPU Space | None. Space access and hardware are configured in Hugging Face. |
+| Real-photo analysis using the team's local OpenRouter preview | `OPENROUTER_API_KEY` for photo requests. Optionally set `OPENROUTER_MODEL` to an image-capable model ID. Its default is `qwen/qwen3-vl-8b-instruct`. |
+
+#### Enable real-photo analysis with OpenRouter
+
+**For real-photo analysis through OpenRouter, set `OPENROUTER_API_KEY` to your own API key.** Create a key on the [OpenRouter API keys page](https://openrouter.ai/settings/keys). In the team's local development copy, create a file named `.env.local` next to `local-server.js` and replace the placeholder below with your key. This launcher is currently available only in the local development copy.
+
+```dotenv
+OPENROUTER_API_KEY=replace_with_your_own_openrouter_key
+OPENROUTER_MODEL=qwen/qwen3-vl-8b-instruct
 ```
 
-The existing model, prompt, evidence schema, extraction, policy rules, fraud
-signals and decision validation are reused. This branch removes extra screens,
-experiment tools, build machinery and duplicate application code.
+Run `npm ci`, then start the server with `node --env-file=.env.local local-server.js` and open `http://127.0.0.1:7860/app/`. Restart after editing the file. To test the organizer samples without a key, run `node local-server.js`. Use a permitted JPG, PNG or WebP to exercise the external provider. The key belongs only on the server. Git ignores `.env.local`.
 
-- `app.py`: Space orchestration, narrowed to sample/load/assess.
-- `vision.py`, `vision_json.py`, `damage-prompt.txt`: the same 4B inference and parser.
-- `claim_runner.js` and `src/`: the existing claim pipeline, called through stdin.
-- `static/`: one form and one result view; no frontend framework or build step.
+### Build the frontend and test the pipeline locally
 
-The Space remains private. Its access controls protect the page and API. No token
-is embedded in the website. Node 22.16+ is required; the existing Space has Node 24.
+Install Git and **Node.js 22.16 or later**, then run:
 
-## Scope
+```shell
+git clone --branch feature/frontend https://github.com/MouhcineR0/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge.git
+cd HackShield-Graduate-Hackathon-2026-Data-AI-Challenge
+npm ci
+npm run build
+npm test
+```
 
-Inputs: claim fields, a photo, a repair PDF/TXT and policy wording. Outputs:
-coverage/review, evidence, applicable clauses and explained risk signals.
+The build compiles the React components in `frontend/` into the JavaScript and CSS served from `static/`. The core tests run without a GPU or API key.
 
-The supplied five-clause policy is supported. Different wording, missing evidence,
-unreadable documents or unverified real photos require human review. Scanned PDFs
-need OCR, which is not implemented. Amounts are EUR. Risk is a heuristic index,
-not a probability or proof of fraud. SVG samples use the supplied fixture
-annotations; the 4B model analyzes real photographs.
+To reproduce the covered collision directly from a fresh clone after `npm ci`, run this in the repository root:
 
-## Checks and results
+```shell
+node --input-type=module -e "import {loadSample} from './src/samples.js'; import {processClaim} from './src/pipeline.js'; const {decision}=await processClaim(await loadSample('CLM-SYN-001')); console.log(decision);"
+```
 
-`npm ci` then `npm test` runs the existing core tests. Model and application checks
-remain on Colab. The previous evaluation is in `results/previous-evaluation.json`;
-it is historical, not a new score for this branch. No retraining or repeat VehiDE
-benchmark is needed. Only the reduced interface and connection need a smoke check
-before this replaces the current Space app.
+Look for `covered`, `automatic`, `eligible_amount_eur: 1550` and clauses `C-01` and `C-05`. Change the ID to `CLM-SYN-003` to reproduce the fraud-review route with the same command.
 
-## Running
+### Run the full application on Hugging Face Spaces
 
-Install the Python requirements and `npm ci`, then start `python app.py` on the
-existing private ZeroGPU Space. The App tab opens the custom page at `/app/`.
-The current deployed app is not changed by pushing this GitHub branch.
+1. Create a private **Gradio Space** with **ZeroGPU** access and Node.js 22.16+ available in its runtime.
+2. Deploy the branch contents to the Space, including the built `static/` assets and `requirements.txt`. In the **Space repository**, copy the [Space configuration README](deploy/huggingface/README.md) to the repository root as `README.md`. Its configuration selects Python 3.12.12, Gradio 6.33.0 and the `app.py` entry point.
+3. The Space installs the Python requirements and launches `app.py`. On first startup the app installs the Node runtime dependencies and loads the Qwen model. Open the **App** tab at `/app/` once startup completes.
 
-## Included data
+The full Python app initializes a CUDA model at startup. A CPU-only laptop can build the frontend and run the core tests. Publish updated assets to the Space after changing the GitHub branch.
 
-The organizer's samples remain in `data/`. Historical synthetic and vision
-measurements are in `results/previous-evaluation.json` and `results/previous-vision.json`.
-They are retained from the earlier implementation, not rerun or presented as new results.
+## Try the supplied claims
+
+Choose a case in **Organizer sample**, click **Load case**, then **Assess claim**. Open a citation in the result to inspect the underlying evidence or policy clause.
+
+| Sample | What the case tests | Expected outcome |
+| --- | --- | --- |
+| CLM-SYN-001 | Collision supported by a matching repair estimate | Covered, €1,550 eligible |
+| CLM-SYN-002 | Missing repair evidence | Human review |
+| CLM-SYN-003 | Estimate predates the accident and disagrees with the claimed amount | Fraud review |
+| CLM-SYN-004 | Mechanical failure without an insured collision | Not covered |
+
+**Two-minute reviewer walkthrough.** Start with case 001 and open the deductible citation to trace the €1,550 recommendation back to the €1,850 estimate and €300 deductible. Then load case 003. The claim reports €9,800 for a November 25 collision, but the attached €1,850 estimate is dated November 18. Open the evidence behind each discrepancy, then download the assessment JSON. It records why the system deferred the coverage decision.
+
+The prototype supports the organizer’s five-clause policy and EUR amounts. Use text-based PDFs or text files for repair documents. Scanned PDFs require OCR, and real-photo findings require human verification. The [synthetic dataset](data/synthetic-dataset/) contains the supplied cases. The [previous pipeline evaluation](results/previous-evaluation.json) and [previous vision evaluation](results/previous-vision.json) record earlier experiments.
