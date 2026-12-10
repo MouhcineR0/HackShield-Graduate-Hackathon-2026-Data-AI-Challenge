@@ -8,33 +8,7 @@ For example, a covered collision with a €1,850 repair estimate and a €300 po
 
 ## System design
 
-```mermaid
-flowchart TD
-    subgraph browser["Frontend · reviewer's browser"]
-        UI["React claim form and attachments · Tailwind CSS"]
-        CLIENT["API client · Axios and EventSource"]
-        VIEW["Assessment panel · decision, evidence and policy citations"]
-        UI --> CLIENT
-        CLIENT -->|Completed assessment| VIEW
-    end
-    subgraph space["Backend · Hugging Face Space"]
-    ASSETS["Static HTML, JavaScript and CSS at /app/"]
-    API["Gradio review endpoint · app.py"]
-    API -->|Claim, policy and attachments| V["Validate the dossier · Node.js and Zod"]
-    V --> E["Extract facts from forms, policy text and repair documents"]
-    V -->|Real vehicle photo| M["Qwen3-VL-4B on ZeroGPU"]
-    V -->|Organizer SVG sample| F["Read supplied damage annotation"]
-    E --> S["EvidenceStore · facts, source references and clause IDs"]
-    M --> S
-    F --> S
-    S --> D["Apply policy rules and score fraud indicators"]
-    D --> R["Return coverage, review route, reasons and citations"]
-    end
-    ASSETS -->|Browser loads the workspace| UI
-    CLIENT -->|Axios POST| API
-    R --> API
-    API -->|Server-sent completion event| CLIENT
-```
+![VeriClaim workflow from the React claim form through validation, evidence extraction and policy checks to the cited assessment](docs/system-design.svg)
 
 **Rendering:** the Space serves an HTML shell and compiled assets. React mounts the workspace in the browser with `createRoot`. Submitting a claim starts a Gradio job and returns an event ID. The browser listens for completion and updates the assessment panel without reloading the page. [React entry point](frontend/main.jsx) · [API client](frontend/api.js)
 
