@@ -17,7 +17,7 @@ The existing HackShield prototype, reduced to one claim form and one result view
 ## Architecture
 
 ```text
-Single HTML/CSS/JS form
+React / Tailwind / Axios form
           |
 Existing Python/Gradio Space backend
           |                         |
@@ -34,7 +34,7 @@ experiment tools, build machinery and duplicate application code.
 - `app.py`: Space orchestration, narrowed to sample/load/assess.
 - `vision.py`, `vision_json.py`, `damage-prompt.txt`: the same 4B inference and parser.
 - `claim_runner.js` and `src/`: the existing claim pipeline, called through stdin.
-- `static/`: one form and one result view; no frontend framework or build step.
+- `frontend/`: React components, Tailwind styles and the Axios API client. Run `npm ci` and `npm run build` after editing these files. Commit the rebuilt `static/main.js` and `static/style.css` so the Space serves the same version.
 
 The Space remains private. Its access controls protect the page and API. No token
 is embedded in the website. Node 22.16+ is required; the existing Space has Node 24.
