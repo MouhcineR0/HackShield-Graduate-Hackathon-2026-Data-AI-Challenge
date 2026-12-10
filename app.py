@@ -46,8 +46,8 @@ def run(request):
                 repair=next((a for a in bundle['attachments'] if a['name'].endswith(('.txt','.pdf'))),None))
         if action=='document':
             if len(payload['base64'])>6_666_668: raise ValueError('File limit exceeded.')
-            return node(dict(action='contract',base64=payload['base64'],
-                extension='pdf' if payload['name'].lower().endswith('.pdf') else 'txt'))
+            return {'text':node(dict(action='contract',base64=payload['base64'],
+                extension='pdf' if payload['name'].lower().endswith('.pdf') else 'txt'))}
         if action!='assess' or not isinstance(payload,dict): raise ValueError('Unsupported request.')
         bundle=dict(claim=dict(claim_id=payload['claim_id'],policy_id=payload['policy_id'],
                 incident=dict(date=payload['incident_date'],type=payload['incident_type'],description=payload['description']),
