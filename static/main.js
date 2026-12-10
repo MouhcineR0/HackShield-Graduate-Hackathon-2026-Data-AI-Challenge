@@ -34,7 +34,7 @@ async function file(input) {
   return {name:f.name,base64:btoa(text)};
 }
 
-function showFiles() { $('files').textContent=[photo?.name,repair?.name].filter(Boolean).join(' + '); }
+function showFiles() { $('files').textContent=[$('photo').files[0]?.name || photo?.name,$('repair').files[0]?.name || repair?.name].filter(Boolean).join(' + '); }
 function record(container,title,value,source) {
   const div=document.createElement('div'); div.className='record';
   const heading=document.createElement('strong'); heading.textContent=title;
@@ -75,13 +75,9 @@ $('load').onclick=async()=>{
     $('status').textContent='Synthetic organizer sample loaded.';
   } catch(error) { $('status').textContent=error.message; }
 };
-for(const id of ['photo','repair']) $(id).onchange=async()=>{
-  try { if(id==='photo') photo=await file($(id)); else repair=await file($(id)); showFiles(); }
-  catch(error) { $(id).value=''; $('status').textContent=error.message; }
-};
-$('contract_file').onchange=async()=>{
-  try { const upload=await file($('contract_file')); if(upload) $('contract').value=await call('document',upload); }
-  catch(error) { $('contract_file').value=''; $('status').textContent=error.message; }
+for(const id of ['photo','repair']) $(id).onchange=()=>{
+  if(id==='photo') photo=null; else repair=null;
+  showFiles();
 };
 $('claim').onsubmit=async event=>{
   event.preventDefault(); $('submit').disabled=true; $('result').hidden=true; $('status').textContent='Assessing…';
@@ -89,7 +85,11 @@ $('claim').onsubmit=async event=>{
     const data=Object.fromEntries(fields.map(key=>[key,$(key).value]));
     data.amount=Number(data.amount); data.deductible=Number(data.deductible);
     data.coverage=$('collision_cover').checked ? ['collision_damage'] : [];
-    show(await call('assess',{...data,photo,repair})); $('status').textContent='Assessment complete.';
+    const policyFile=await file($('contract_file'));
+    if(policyFile) data.contract=await call('document',policyFile);
+    const currentPhoto=await file($('photo')) || photo;
+    const currentRepair=await file($('repair')) || repair;
+    show(await call('assess',{...data,photo:currentPhoto,repair:currentRepair})); $('status').textContent='Assessment complete.';
   } catch(error) { $('status').textContent=error.message; }
   finally { $('submit').disabled=false; }
 };

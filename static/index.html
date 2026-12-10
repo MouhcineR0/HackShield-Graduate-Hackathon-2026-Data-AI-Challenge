@@ -34,7 +34,7 @@
         <div class="row"><label>Valid from<input id="effective_from" type="date" required></label><label>Valid until<input id="effective_to" type="date" required></label></div>
         <label>Deductible (EUR)<input id="deductible" type="number" min="0" max="100000000" step="0.01" required></label>
         <label class="check"><input id="collision_cover" type="checkbox"> Collision damage covered</label>
-        <label>Policy wording file (optional)<input id="contract_file" type="file" accept=".pdf,.txt,.md"></label>
+        <label>Policy wording file (optional; overrides text)<input id="contract_file" type="file" accept=".pdf,.txt,.md"></label>
         <label>Policy wording<textarea id="contract" rows="5" required maxlength="100000"></textarea></label>
       </details>
       <p class="muted">Use authorized, redacted files. Each file is limited to 5 MB. Photo findings require human verification.</p>

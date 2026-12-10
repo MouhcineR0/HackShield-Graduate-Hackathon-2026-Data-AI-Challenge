@@ -4,6 +4,10 @@
 __pycache__/
 .pytest_cache/
 .next/
+output/
+.cache/
+*.safetensors
+*.gguf
 node_modules/
 data/raw/
 *.log

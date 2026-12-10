@@ -1,5 +1,5 @@
 import base64
-import copy
+import io
 import json
 from pathlib import Path
 import unittest
@@ -54,6 +54,24 @@ class ClaimTests(unittest.TestCase):
     def test_untrusted_svg_is_rejected(self):
         form=sample('CLM-SYN-001')
         form['photo']['base64']=base64.b64encode(b'<svg>invented fixture</svg>').decode()
+        self.assertEqual(assess(form)['route'],'human_review')
+
+    def test_text_pdf_amount_date_and_page_reference(self):
+        form=sample('CLM-SYN-001')
+        form['repair']={'name':'estimate.pdf','base64':base64.b64encode(Path('tests/repair-estimate.pdf').read_bytes()).decode()}
+        result=assess(form)
+        self.assertEqual(result['eligible_amount_eur'],1550)
+        amounts=[e for e in result['evidence'] if e['field']=='repair_amount']
+        self.assertEqual(amounts[0]['value'],1850)
+        self.assertEqual(amounts[0]['page'],1)
+        self.assertEqual(amounts[0]['source'],'estimate.pdf')
+
+    def test_scanned_or_empty_pdf_requires_review(self):
+        from pypdf import PdfWriter
+        writer=PdfWriter(); writer.add_blank_page(width=200,height=200)
+        buffer=io.BytesIO(); writer.write(buffer)
+        form=sample('CLM-SYN-001')
+        form['repair']={'name':'scan.pdf','base64':base64.b64encode(buffer.getvalue()).decode()}
         self.assertEqual(assess(form)['route'],'human_review')
 
 
