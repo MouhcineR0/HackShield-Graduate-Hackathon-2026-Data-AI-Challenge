@@ -175,7 +175,8 @@ add('Challenges included invalid/fenced vision JSON, version conflicts in the Sp
 add('Next improvements: reduce administrative-date false alerts; obtain independently adjudicated claims and trusted undamaged controls; measure calibration and false-positive tradeoffs; improve scratch/light recall and puncture precision on development data; add audited OCR and broader policy interpretation. A new unseen test set is required before further tuning claims. A trained fraud classifier should be considered only with matching labelled data and a comparison against this baseline.')
 sub('Delivery state')
 add('The merged source, build assets, README, supplied-case results, test evidence, demo walkthrough and this PDF are prepared in the team fork. The official branch is BRANCH_rengar; rengar is its integration alias. The existing Hugging Face demo is public. No push to the central repository or request for central write access is required.')
-add('Delivery target: December 11 at midnight, Moroccan time, following the organizer\'s latest delivery clarification. Member identity/email placeholders must be completed before the PDF is delivered.','SmallVC')
+identity_note='Member identity/email placeholders must be completed before the PDF is delivered.' if placeholders else 'The registration table is complete. Deliver this PDF alongside the official source branch.'
+add('Delivery target: December 11 at midnight, Moroccan time, following the organizer\'s latest delivery clarification. '+identity_note,'SmallVC')
 sub('Sources and records')
 for label,url in [('Organizer repository','https://github.com/BendaoudHamza/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge'),
     ('VehiDE dataset source','https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection'),
