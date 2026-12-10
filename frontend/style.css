@@ -239,3 +239,6 @@ h4 { font-size:14px; font-weight:650; margin-bottom:12px; color:#364e5d; }
 /* Keep long filenames and evidence IDs inside their cards. */
 .upload-field, .upload-content, .record { @apply min-w-0; }
 .upload-content strong, .record small, .citation { overflow-wrap: anywhere; }
+
+.upload-zone:focus-within, .file-button:focus-within { outline: 2px solid #087e78; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
